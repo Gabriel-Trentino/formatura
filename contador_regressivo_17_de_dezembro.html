@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contagem Regressiva • 17 de Dezembro</title>
+    <!-- Carregando Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Fonte Inter do Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    animation: {
+                        'blob': 'blob 10s infinite',
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    },
+                    keyframes: {
+                        blob: {
+                            '0%': { transform: 'translate(0px, 0px) scale(1)' },
+                            '33%': { transform: 'translate(30px, -50px) scale(1.1)' },
+                            '66%': { transform: 'translate(-20px, 20px) scale(0.9)' },
+                            '100%': { transform: 'translate(0px, 0px) scale(1)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-950 text-slate-100 font-sans min-h-screen flex flex-col items-center justify-center relative overflow-x-hidden selection:bg-indigo-500 selection:text-white p-4 sm:p-6">
+
+    <!-- Elementos decorativos de luz no fundo (Orbs) -->
+    <div class="fixed inset-0 overflow-hidden pointer-events-none z-0">
+        <div class="absolute top-1/4 left-1/4 w-72 h-72 sm:w-96 sm:h-96 bg-indigo-600/20 rounded-full mix-blend-screen filter blur-3xl animate-blob"></div>
+        <div class="absolute top-1/3 right-1/4 w-72 h-72 sm:w-96 sm:h-96 bg-purple-600/20 rounded-full mix-blend-screen filter blur-3xl animate-blob" style="animation-delay: 2s;"></div>
+        <div class="absolute -bottom-8 left-1/2 -translate-x-1/2 w-80 h-80 sm:w-[30rem] sm:h-[30rem] bg-blue-600/15 rounded-full mix-blend-screen filter blur-3xl animate-blob" style="animation-delay: 4s;"></div>
+    </div>
+
+    <!-- Container Principal -->
+    <main class="relative z-10 w-full max-w-4xl mx-auto flex flex-col items-center text-center">
+        
+        <!-- Badge de Data e Hora Alvo -->
+        <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/5 border border-white/10 backdrop-blur-md shadow-lg mb-6 sm:mb-8">
+            <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-ping"></span>
+            <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 absolute"></span>
+            <span class="text-xs sm:text-sm font-medium tracking-wide text-slate-300 uppercase">
+                17 de Dezembro de 2026 • 19:00 (Brasília)
+            </span>
+        </div>
+
+        <!-- Título Principal -->
+        <h1 id="main-title" class="text-3xl sm:text-5xl md:text-6xl font-extrabold tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-white via-slate-200 to-indigo-300 mb-3 sm:mb-4 px-2">
+            Contagem Regressiva
+        </h1>
+
+        <!-- Subtítulo -->
+        <p id="sub-title" class="text-slate-400 text-base sm:text-lg max-w-xl mx-auto mb-8 sm:mb-12 px-4">
+            Falta pouco para o grande momento. Acompanhe o tempo restante em tempo real.
+        </p>
+
+        <!-- Grade do Contador (Glassmorphism Cards) -->
+        <div id="countdown-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-6 w-full max-w-3xl px-2">
+            
+            <!-- Cartão: Dias -->
+            <div class="group relative bg-white/[0.04] hover:bg-white/[0.07] border border-white/10 hover:border-indigo-500/40 backdrop-blur-xl rounded-2xl sm:rounded-3xl p-5 sm:p-8 shadow-2xl transition-all duration-300 flex flex-col items-center justify-center">
+                <div class="absolute inset-0 rounded-2xl sm:rounded-3xl bg-gradient-to-b from-white/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none"></div>
+                <span id="days" class="text-4xl sm:text-6xl md:text-7xl font-extrabold tracking-tighter text-white tabular-nums transition-transform duration-300">
+                    00
+                </span>
+                <span class="mt-2 text-xs sm:text-sm font-semibold uppercase tracking-widest text-indigo-300/80">
+                    Dias
+                </span>
+            </div>
+
+            <!-- Cartão: Horas -->
+            <div class="group relative bg-white/[0.04] hover:bg-white/[0.07] border border-white/10 hover:border-indigo-500/40 backdrop-blur-xl rounded-2xl sm:rounded-3xl p-5 sm:p-8 shadow-2xl transition-all duration-300 flex flex-col items-center justify-center">
+                <div class="absolute inset-0 rounded-2xl sm:rounded-3xl bg-gradient-to-b from-white/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none"></div>
+                <span id="hours" class="text-4xl sm:text-6xl md:text-7xl font-extrabold tracking-tighter text-white tabular-nums transition-transform duration-300">
+                    00
+                </span>
+                <span class="mt-2 text-xs sm:text-sm font-semibold uppercase tracking-widest text-indigo-300/80">
+                    Horas
+                </span>
+            </div>
+
+            <!-- Cartão: Minutos -->
+            <div class="group relative bg-white/[0.04] hover:bg-white/[0.07] border border-white/10 hover:border-indigo-500/40 backdrop-blur-xl rounded-2xl sm:rounded-3xl p-5 sm:p-8 shadow-2xl transition-all duration-300 flex flex-col items-center justify-center">
+                <div class="absolute inset-0 rounded-2xl sm:rounded-3xl bg-gradient-to-b from-white/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none"></div>
+                <span id="minutes" class="text-4xl sm:text-6xl md:text-7xl font-extrabold tracking-tighter text-white tabular-nums transition-transform duration-300">
+                    00
+                </span>
+                <span class="mt-2 text-xs sm:text-sm font-semibold uppercase tracking-widest text-indigo-300/80">
+                    Minutos
+                </span>
+            </div>
+
+            <!-- Cartão: Segundos -->
+            <div class="group relative bg-white/[0.04] hover:bg-white/[0.07] border border-white/10 hover:border-purple-500/40 backdrop-blur-xl rounded-2xl sm:rounded-3xl p-5 sm:p-8 shadow-2xl transition-all duration-300 flex flex-col items-center justify-center">
+                <div class="absolute inset-0 rounded-2xl sm:rounded-3xl bg-gradient-to-b from-white/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none"></div>
+                <span id="seconds" class="text-4xl sm:text-6xl md:text-7xl font-extrabold tracking-tighter text-transparent bg-clip-text bg-gradient-to-b from-white to-indigo-300 tabular-nums transition-transform duration-200">
+                    00
+                </span>
+                <span class="mt-2 text-xs sm:text-sm font-semibold uppercase tracking-widest text-purple-300/80">
+                    Segundos
+                </span>
+            </div>
+
+        </div>
+
+        <!-- Barra de Progresso Visual -->
+        <div id="progress-container" class="w-full max-w-3xl px-2 mt-8 sm:mt-10">
+            <div class="flex justify-between text-xs text-slate-400 mb-2 font-medium">
+                <span>Progresso até o evento</span>
+                <span id="progress-percentage">0%</span>
+            </div>
+            <div class="w-full h-2 bg-white/5 rounded-full overflow-hidden border border-white/10 p-0.5">
+                <div id="progress-bar" class="h-full bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 rounded-full transition-all duration-1000 ease-out" style="width: 0%"></div>
+            </div>
+        </div>
+
+        <!-- Mensagem Especial ao Finalizar (Oculta inicialmente) -->
+        <div id="celebration-box" class="hidden w-full max-w-2xl bg-gradient-to-br from-indigo-900/40 via-purple-900/40 to-slate-900/60 border border-indigo-400/30 backdrop-blur-2xl rounded-3xl p-8 sm:p-12 shadow-2xl mt-4 transform transition-all duration-700 scale-95 opacity-0">
+            <div class="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-indigo-500/20 border border-indigo-400/30 text-indigo-300 mb-6">
+                <!-- Ícone SVG de Celebração -->
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" />
+                </svg>
+            </div>
+            <h2 class="text-2xl sm:text-4xl font-extrabold text-white mb-3">
+                Chegou a Grande Hora! 🎉
+            </h2>
+            <p class="text-slate-300 text-base sm:text-lg leading-relaxed">
+                O contador chegou ao fim. Já são 19:00 do dia 17 de dezembro! Aproveite este momento especial.
+            </p>
+        </div>
+
+    </main>
+
+    <!-- Rodapé Discreto -->
+    <footer class="relative z-10 mt-12 sm:mt-16 text-center text-xs text-slate-500">
+        <p>Sincronizado com o horário oficial de Brasília (UTC-3)</p>
+    </footer>
+
+    <!-- Canvas para efeito de confetes quando o contador zerar -->
+    <canvas id="confetti-canvas" class="fixed inset-0 pointer-events-none z-50 hidden"></canvas>
+
+    <!-- Lógica do Contador Regressivo -->
+    <script>
+        /**
+         * Configuração da Data Alvo:
+         * 17 de Dezembro de 2026 às 19:00:00 no fuso horário de Brasília (UTC-3)
+         * Formato ISO 8601 garante precisão independente do fuso horário do dispositivo do usuário.
+         */
+        const TARGET_DATE_ISO = '2026-12-17T19:00:00-03:00';
+        const targetTime = new Date(TARGET_DATE_ISO).getTime();
+
+        // Referência inicial para cálculo da barra de progresso (01 de Dezembro de 2026 ou momento atual)
+        const startReferenceTime = new Date('2026-11-01T00:00:00-03:00').getTime();
+
+        // Elementos do DOM
+        const daysEl = document.getElementById('days');
+        const hoursEl = document.getElementById('hours');
+        const minutesEl = document.getElementById('minutes');
+        const secondsEl = document.getElementById('seconds');
+        const progressBarEl = document.getElementById('progress-bar');
+        const progressPercentageEl = document.getElementById('progress-percentage');
+        const countdownGridEl = document.getElementById('countdown-grid');
+        const progressContainerEl = document.getElementById('progress-container');
+        const celebrationBoxEl = document.getElementById('celebration-box');
+        const subTitleEl = document.getElementById('sub-title');
+
+        // Armazena valores anteriores para animar apenas quando o número mudar
+        let prevValues = { days: null, hours: null, minutes: null, seconds: null };
+        let celebrationTriggered = false;
+
+        /**
+         * Formata números menores que 10 com zero à esquerda (ex: 9 -> "09")
+         */
+        function formatNumber(num) {
+            return num < 10 ? `0${num}` : `${num}`;
+        }
+
+        /**
+         * Aplica uma micro-animação de pulso suave quando o dígito muda
+         */
+        function updateElementWithAnimation(element, newValue, key) {
+            const formatted = formatNumber(newValue);
+            if (prevValues[key] !== formatted) {
+                element.textContent = formatted;
+                element.classList.add('scale-105');
+                setTimeout(() => {
+                    element.classList.remove('scale-105');
+                }, 150);
+                prevValues[key] = formatted;
+            }
+        }
+
+        /**
+         * Atualiza o contador a cada segundo
+         */
+        function updateCountdown() {
+            const now = Date.now();
+            const distance = targetTime - now;
+
+            // Se o contador chegou a zero ou já passou
+            if (distance <= 0) {
+                updateElementWithAnimation(daysEl, 0, 'days');
+                updateElementWithAnimation(hoursEl, 0, 'hours');
+                updateElementWithAnimation(minutesEl, 0, 'minutes');
+                updateElementWithAnimation(secondsEl, 0, 'seconds');
+
+                if (!celebrationTriggered) {
+                    triggerCelebration();
+                }
+                return;
+            }
+
+            // Cálculos de tempo
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            // Atualiza os cartões na tela
+            updateElementWithAnimation(daysEl, days, 'days');
+            updateElementWithAnimation(hoursEl, hours, 'hours');
+            updateElementWithAnimation(minutesEl, minutes, 'minutes');
+            updateElementWithAnimation(secondsEl, seconds, 'seconds');
+
+            // Atualiza a barra de progresso
+            const totalDuration = targetTime - startReferenceTime;
+            const elapsed = now - startReferenceTime;
+            let percentage = Math.min(100, Math.max(0, (elapsed / totalDuration) * 100));
+            
+            progressBarEl.style.width = `${percentage.toFixed(2)}%`;
+            progressPercentageEl.textContent = `${percentage.toFixed(1)}%`;
+        }
+
+        /**
+         * Ativa a tela comemorativa e confetes quando o tempo se esgota
+         */
+        function triggerCelebration() {
+            celebrationTriggered = true;
+
+            // Oculta a grade do contador e barra de progresso
+            countdownGridEl.classList.add('hidden');
+            progressContainerEl.classList.add('hidden');
+            subTitleEl.classList.add('hidden');
+
+            // Exibe a caixa de celebração com animação
+            celebrationBoxEl.classList.remove('hidden');
+            setTimeout(() => {
+                celebrationBoxEl.classList.remove('scale-95', 'opacity-0');
+                celebrationBoxEl.classList.add('scale-100', 'opacity-100');
+            }, 50);
+
+            startConfetti();
+        }
+
+        /**
+         * Animação leve de confetes em Canvas puro (sem dependências externas)
+         */
+        function startConfetti() {
+            const canvas = document.getElementById('confetti-canvas');
+            canvas.classList.remove('hidden');
+            const ctx = canvas.getContext('2d');
+
+            function resizeCanvas() {
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+            }
+            resizeCanvas();
+            window.addEventListener('resize', resizeCanvas);
+
+            const colors = ['#6366f1', '#a855f7', '#ec4899', '#34d399', '#fbbf24', '#60a5fa'];
+            const particles = [];
+
+            for (let i = 0; i < 120; i++) {
+                particles.push({
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height - canvas.height,
+                    size: Math.random() * 8 + 4,
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    speedY: Math.random() * 3 + 2,
+                    speedX: Math.random() * 2 - 1,
+                    rotation: Math.random() * 360,
+                    rotationSpeed: Math.random() * 6 - 3
+                });
+            }
+
+            function animateConfetti() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+                particles.forEach(p => {
+                    p.y += p.speedY;
+                    p.x += p.speedX;
+                    p.rotation += p.rotationSpeed;
+
+                    if (p.y > canvas.height) {
+                        p.y = -10;
+                        p.x = Math.random() * canvas.width;
+                    }
+
+                    ctx.save();
+                    ctx.translate(p.x, p.y);
+                    ctx.rotate((p.rotation * Math.PI) / 180);
+                    ctx.fillStyle = p.color;
+                    ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.6);
+                    ctx.restore();
+                });
+
+                requestAnimationFrame(animateConfetti);
+            }
+
+            animateConfetti();
+        }
+
+        // Inicializa imediatamente e agenda atualização a cada 1000ms
+        updateCountdown();
+        setInterval(updateCountdown, 1000);
+    </script>
+</body>
+</html>
